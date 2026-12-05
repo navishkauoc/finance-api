@@ -3,6 +3,28 @@ A production-style Spring Boot backend for managing customers, invoices, and pay
 
 This project focuses on clean architecture, security, database migrations, and real-world business logic rather than demo-only CRUD operations.
 
+🧭 Overview
+finance-api is a multi-tenant billing service that turns billable events into approved invoices and tracks their settlement, communicating with other services through Kafka events.
+
+It decides what a customer owes, makes sure every charge is approved, and tracks whether it has been paid.
+
+What it owns
+• Billing customers: who gets invoiced, linked to the bank's or product's own customer by external_customer_id
+• Invoices and line charges: amounts, discounts, VAT, currency and due dates
+• Approval workflow: maker-checker approval (approve, reject, resubmit, cancel), with full history
+• Payment allocation: which payments settle which invoices, and from that, the paid status and outstanding balance
+
+How it fits with other services
+• A product, such as a bank's corporate portal, publishes a billable event (e.g. a service fee), and finance-api turns it into an invoice
+• Once the invoice is approved, finance-api publishes InvoiceIssued: notification-service tells the customer, and payment-service or account-service collects the money
+• When PaymentReceived arrives, finance-api applies the payment and updates the invoice's paid status
+• Users and logins are handled by Keycloak, and external traffic comes in through the API gateway
+
+What it doesn't do
+• Move money or store card details (payment-service)
+• Manage users and logins (Keycloak)
+• Send emails or other notifications (notification-service)
+
 🚀 **Tech Stack**  
 • Java 17  
 • Spring Boot 3  
