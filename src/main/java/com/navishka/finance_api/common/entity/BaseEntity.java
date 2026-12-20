@@ -20,6 +20,7 @@ public abstract class BaseEntity {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
+    @Column(nullable = false, updatable = false)
     private Long tenantId;
 
     @CreatedDate
@@ -35,8 +36,6 @@ public abstract class BaseEntity {
 
     @LastModifiedBy
     private String updatedBy;
-
-    private boolean deleted;
 
     @Version
     private Long version;
