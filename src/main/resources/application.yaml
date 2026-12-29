@@ -21,6 +21,8 @@ spring:
         format_sql: true
         jdbc:
           time_zone: UTC
+          batch_size: 50
+        order_inserts: true
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
