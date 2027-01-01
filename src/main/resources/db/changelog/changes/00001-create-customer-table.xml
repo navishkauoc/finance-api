@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="create-customer-table" author="navishka">
+        <preConditions onFail="HALT">
+            <not><tableExists tableName="customer"/></not>
+            <not><sequenceExists sequenceName="customer_seq"/></not>
+        </preConditions>
+
+        <!-- Hibernate looks for <table>_seq and reserves 50 ids at a time by default -->
+        <createSequence sequenceName="customer_seq" startValue="1" incrementBy="50" />
+        
+        <createTable tableName="customer">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_customer" />
+            </column>
+
+            <column name="tenant_id" type="BIGINT">
+                <constraints nullable="false" />
+            </column>
+            
+            <!-- Customer's ID in the bank or product system -->
+            <column name="external_customer_id" type="VARCHAR(100)" />
+            
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            
+            <column name="contact_number" type="VARCHAR(30)">
+                <constraints nullable="false" />
+            </column>
+            
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            
+            <column name="address" type="VARCHAR(500)" />
+            <column name="tax_number" type="VARCHAR(50)" />
+            <column name="billing_address" type="VARCHAR(500)" />
+
+            <column name="active" type="BOOLEAN" defaultValueBoolean="true" >
+                <constraints nullable="false" />
+            </column>
+
+            <column name="deleted" type="BOOLEAN" defaultValueBoolean="false" >
+                <constraints nullable="false" />
+            </column>
+
+            <!-- Audit and version columns from BaseEntity -->
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" />
+            <column name="updated_by" type="VARCHAR(255)" />
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false" />
+            </column>
+        </createTable>
+
+    </changeSet>
+</databaseChangeLog>
